@@ -1117,6 +1117,17 @@ DECLARE_RWSEM(uts_sem);
  * Instead we map 3.x to 2.6.40+x, so e.g. 3.0 would be 2.6.40
  * And we map 4.x to 2.6.60+x, so 4.0 would be 2.6.60.
  */
+#ifdef CONFIG_BPF_UNAME_OVERRIDE
+static char bpf_uname_override_str[65] __read_mostly;
+
+static int __init bpf_uname_override_setup(char *str)
+{
+	strlcpy(bpf_uname_override_str, str, sizeof(bpf_uname_override_str));
+	return 1;
+}
+__setup("bpf_uname_override=", bpf_uname_override_setup);
+#endif
+
 static int override_release(char __user *release, size_t len)
 {
 	int ret = 0;
@@ -1140,6 +1151,16 @@ static int override_release(char __user *release, size_t len)
 		copy = scnprintf(buf, copy, "2.6.%u%s", v, rest);
 		ret = copy_to_user(release, buf, copy + 1);
 	}
+#ifdef CONFIG_BPF_UNAME_OVERRIDE
+	if (!ret && bpf_uname_override_str[0] &&
+	    (strcmp(current->comm, "bpfloader") == 0 ||
+	     strcmp(current->comm, "netbpfload") == 0 ||
+	     strcmp(current->comm, "netd") == 0)) {
+		size_t n = min_t(size_t, len, strlen(bpf_uname_override_str) + 1);
+		if (copy_to_user(release, bpf_uname_override_str, n))
+			return -EFAULT;
+	}
+#endif
 	return ret;
 }
 

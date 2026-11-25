@@ -1811,6 +1811,16 @@ config BPF_SYSCALL
 	  Enable the bpf() system call that allows to manipulate eBPF
 	  programs and maps via file descriptors.
 
+config BPF_UNAME_OVERRIDE
+	bool "Support optional uname release override for Android BPF loaders"
+	depends on BPF_SYSCALL
+	default y
+	help
+	  Adds the 'bpf_uname_override=<release>' kernel command-line option
+	  to spoof uname().release for bpfloader/netbpfload/netd when needed
+	  by future Android 16/17 ROMs, while keeping real 4.9.337 by default
+	  so Android 15 (LineageOS 22.2) loads 4.9-compatible BPF objects.
+
 config BPF_JIT_ALWAYS_ON
 	bool "Permanently enable BPF JIT and remove BPF interpreter"
 	depends on BPF_SYSCALL && HAVE_EBPF_JIT && BPF_JIT

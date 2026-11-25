@@ -823,9 +823,16 @@ static int bpf_prog_load(union bpf_attr *attr)
 	if (attr->insn_cnt >= BPF_MAXINSNS)
 		return -EINVAL;
 
+#ifdef CONFIG_BPF_UNAME_OVERRIDE
+	if (type == BPF_PROG_TYPE_KPROBE &&
+	    attr->kern_version != LINUX_VERSION_CODE &&
+	    attr->kern_version < KERNEL_VERSION(4, 9, 0))
+		return -EINVAL;
+#else
 	if (type == BPF_PROG_TYPE_KPROBE &&
 	    attr->kern_version != LINUX_VERSION_CODE)
 		return -EINVAL;
+#endif
 
 	if (type != BPF_PROG_TYPE_SOCKET_FILTER &&
 	    type != BPF_PROG_TYPE_CGROUP_SKB &&
