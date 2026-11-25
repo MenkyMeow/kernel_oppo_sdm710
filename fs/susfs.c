@@ -134,6 +134,10 @@ out_copy_to_user:
 	SUSFS_LOGI("CMD_SUSFS_ADD_SUS_PATH_LOOP -> ret: %d\n", info.err);
 }
 
+void susfs_set_sus_path_uid_filter(void __user **user_info) {
+	SUSFS_LOGI("susfs_set_sus_path_uid_filter is not implemented in 4.9 v2.3.0 port\n");
+}
+
 static void susfs_run_sus_path_loop(void) {
 	struct st_susfs_sus_path_list *cursor = NULL;
 	struct path path;
