@@ -138,6 +138,9 @@ void susfs_set_sus_path_uid_filter(void __user **user_info) {
 	SUSFS_LOGI("susfs_set_sus_path_uid_filter is not implemented in 4.9 v2.3.0 port\n");
 }
 
+void susfs_parse_sus_path_app_strings(void) {
+}
+
 static void susfs_run_sus_path_loop(void) {
 	struct st_susfs_sus_path_list *cursor = NULL;
 	struct path path;
@@ -1561,6 +1564,10 @@ void susfs_init(void) {\
 	SUSFS_LOGI("Initializing susfs_extra_works\n");
 	INIT_WORK(&susfs_extra_works, susfs_run_extra_works);
 	SUSFS_LOGI("susfs is initialized! version: " SUSFS_VERSION " \n");
+}
+
+int susfs_add_sus_avd_allowed_by_type(u32 s_type, u32 t_type, u32 c_type, u32 orig_avd_allowed) {
+	return 0;
 }
 
 /* No module exit is needed becuase it should never be a loadable kernel module */
