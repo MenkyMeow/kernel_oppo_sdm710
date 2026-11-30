@@ -1655,6 +1655,8 @@ OBJS +=		$(DP_OBJS)
 endif
 
 ccflags-y += $(INCS)
+# clang >=15 promotes A_STATUS->QDF_STATUS enum casts to error; preserve vendor semantics
+ccflags-y += -Wno-implicit-enum-enum-cast
 
 cppflags-y +=	-DANI_OS_TYPE_ANDROID=6 \
 		-Wall\
