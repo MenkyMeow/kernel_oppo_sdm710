@@ -18,6 +18,7 @@
 #include <linux/security.h>
 #include <linux/mount.h>
 #include <linux/fcntl.h>
+#include <linux/close_range.h>
 #include <linux/slab.h>
 #include <asm/uaccess.h>
 #include <linux/fs.h>
@@ -1209,6 +1210,12 @@ SYSCALL_DEFINE1(close, unsigned int, fd)
 	return retval;
 }
 EXPORT_SYMBOL(sys_close);
+
+SYSCALL_DEFINE3(close_range, unsigned int, fd, unsigned int, max_fd,
+		unsigned int, flags)
+{
+	return __close_range(fd, max_fd, flags);
+}
 
 /*
  * This routine simulates a hangup on the tty, to arrange that users
